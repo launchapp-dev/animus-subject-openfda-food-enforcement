@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openfda-food-enforcement"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "openFDA food enforcement report subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openfda-food-enforcement"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openfda.food_enforcement/list",
+  "openfda.food_enforcement/get",
+  "openfda.food_enforcement/schema",
+  "health/check",
+]
+subject_kinds = ["openfda.food_enforcement"]
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_SEARCH"
+description = "Optional openFDA food enforcement search expression. Defaults to product_description:cheese."
+required = false
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_CLASSIFICATION"
+description = "Optional local recall classification filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_STATUS"
+description = "Optional local recall status filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_API_URL"
+description = "Optional openFDA API base URL. Defaults to https://api.fda.gov."
+required = false
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_LOCAL_QUERY"
+description = "Optional local text query applied to food enforcement records after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_FOOD_ENFORCEMENT_LIMIT"
+description = "Optional maximum record count from 1 to 1000. Defaults to 50."
+required = false
